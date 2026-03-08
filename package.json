@@ -1,6 +1,6 @@
 {
   "name": "@adametherzlab/fertigation-mix-v2",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "fertigation-mix v2 — EC Target Range Calculator",
   "type": "module",
   "main": "./dist/index.js",

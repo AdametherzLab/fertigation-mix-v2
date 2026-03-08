@@ -30,6 +30,32 @@ describe("fertigation-mix-v2 comprehensive test suite", () => {
     expect(result.optimalEc).toBeLessThanOrEqual(result.maxEc);
   });
 
+  it("supports custom crop types with user-defined EC ranges", () => {
+    const result = calculateEcTargetRange(
+      HydroponicSystemType.DeepWaterCulture,
+      GrowthStage.Vegetative,
+      "custom_crop",
+      { min: 1.0, max: 2.0 }
+    );
+
+    expect(result.cropType).toBe("custom_crop");
+    expect(result.growthStage).toBe(GrowthStage.Vegetative);
+    expect(result.minEc).toBe(1.0);
+    expect(result.maxEc).toBe(2.0);
+    expect(result.optimalEc).toBeCloseTo(1.45);
+  });
+
+  it("uses provided optimal EC in custom ranges", () => {
+    const result = calculateEcTargetRange(
+      HydroponicSystemType.DeepWaterCulture,
+      GrowthStage.Vegetative,
+      "custom_crop",
+      { min: 1.0, max: 2.0, optimal: 1.8 }
+    );
+
+    expect(result.optimalEc).toBe(1.8);
+  });
+
   it("classifyEcReading categorizes readings correctly at classification boundaries", () => {
     const range: ECTargetRange = {
       cropType: "tomato",
